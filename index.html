@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>러비너프 - 연말·2027 신년 연애운 & 재회·속마음 1:1 전화상담</title>
+
+  <!-- Pretendard Webfont CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind 커스텀 디자인 토큰 설정 (러비너프 로맨틱 벨벳 로즈 & 샴페인 골드 테마)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: {
+              950: '#2A0B18',
+              900: '#3D1123',
+              800: '#541831',
+              700: '#752245',
+            },
+            lovepink: {
+              50: '#FFF1F5',
+              100: '#FFE0EA',
+              200: '#FFC2D6',
+              500: '#F43F75',
+              600: '#D8275D',
+              700: '#B51A49',
+            },
+            champagne: {
+              50: '#FFFDF8',
+              100: '#FDF0E6',
+              200: '#FAD9C3',
+              300: '#F5C09E',
+              400: '#E89F73',
+              600: '#A65B33',
+            },
+            fintech: {
+              bg: '#FAF6F8',
+              subtle: '#F3ECF0',
+              border: '#EAE0E5',
+            },
+            ink: {
+              900: '#191F28',
+              700: '#333D4B',
+              600: '#4E5968',
+              500: '#6B7684',
+              400: '#8B95A1',
+            },
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 2px 10px rgba(42, 11, 24, 0.04)',
+            'vip': '0 16px 34px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(245, 192, 158, 0.58)',
+            'cta-pink': '0 10px 24px -6px rgba(245, 192, 158, 0.48)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 기본 스크롤 및 한글 어절 단위 줄바꿈 보호 */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: #E5E7EB;
+      color: #191F28;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 히어로 섹션 벨벳 로즈 그라데이션 */
+    .hero-velvet {
+      background: linear-gradient(180deg, #541831 0%, #3D1123 55%, #2A0B18 100%);
+      position: relative;
+    }
+    .hero-velvet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 82% 16%, rgba(245, 192, 158, 0.2) 0%, transparent 44%),
+        radial-gradient(circle at 18% 34%, rgba(244, 63, 117, 0.26) 0%, transparent 48%),
+        linear-gradient(90deg, transparent 49.8%, rgba(245, 192, 158, 0.06) 50%, transparent 50.2%);
+      pointer-events: none;
+    }
+
+    /* 하단 공감 CTA 섹션 그라데이션 */
+    .closing-velvet {
+      background: linear-gradient(155deg, #541831 0%, #2A0B18 100%);
+    }
+
+    /* 로즈 샴페인 메탈릭 VIP 쿠폰 카드 */
+    .vip-coupon {
+      position: relative;
+      background: linear-gradient(140deg, #FFFDF8 0%, #FDF0E6 50%, #F8D4BD 100%);
+      overflow: hidden;
+    }
+    @keyframes metallicShimmer {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      36%, 100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    .vip-coupon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+      animation: metallicShimmer 4.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    /* 쿠폰 양옆 티켓 노치 디테일 */
+    .coupon-notch-l,
+    .coupon-notch-r {
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #421226;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .coupon-notch-l {
+      left: -9px;
+      box-shadow: inset -1.5px 0 0 rgba(245, 192, 158, 0.65);
+    }
+    .coupon-notch-r {
+      right: -9px;
+      box-shadow: inset 1.5px 0 0 rgba(245, 192, 158, 0.65);
+    }
+
+    /* 타로 일러스트 부유 애니메이션 */
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-card-float {
+      animation: cardFloat 3.6s ease-in-out infinite;
+    }
+
+    /* 라이브 마감 점멸 인디케이터 */
+    @keyframes liveDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .animate-live-dot {
+      animation: liveDot 1.6s ease-in-out infinite;
+    }
+
+    /* 선택된 고민 카드 강조 스타일 */
+    .worry-card-active {
+      border-color: #541831 !important;
+      background-color: #FFFDF8 !important;
+      box-shadow: 0 4px 14px rgba(84, 24, 49, 0.12) !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-lovepink-100 selection:text-velvet-900">
+
+  <!-- Mobile-First Centered Frame (최대 너비 430px) -->
+  <div class="w-full max-w-[430px] mx-auto min-h-screen bg-white shadow-2xl relative overflow-x-hidden">
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section class="hero-velvet pt-6 pb-8 px-5 text-center overflow-hidden">
+      <div class="relative z-10">
+        <!-- 상단 브랜드 헤더 -->
+        <header class="flex items-center justify-between gap-2 mb-6">
+          <!-- 러비너프 공식 로고 이미지 교체 시 아래 div를 <img> 태그로 변경 -->
+          <div class="inline-flex items-center gap-1.5 shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-lovepink-500 to-velvet-900 border border-champagne-300/50 shadow-[0_0_12px_rgba(245,192,158,0.3)] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 20.3C11.7 20.3 11.4 20.2 11.2 20C6.3 15.6 3.5 12.9 3.5 9.2C3.5 6.4 5.7 4.2 8.4 4.2C10 4.2 11.4 4.9 12 6C12.6 4.9 14 4.2 15.6 4.2C18.3 4.2 20.5 6.4 20.5 9.2C20.5 12.9 17.7 15.6 12.8 20C12.6 20.2 12.3 20.3 12 20.3Z" fill="#FAD9C3"/>
+                <path d="M17.8 3.6L18.4 5.4L20.2 6L18.4 6.6L17.8 8.4L17.2 6.6L15.4 6L17.2 5.4L17.8 3.6Z" fill="#FFFDF8"/>
+              </svg>
+            </div>
+            <span class="text-[18px] font-black text-white tracking-tight whitespace-nowrap">
+              러비너프
+            </span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-champagne-400/15 border border-champagne-300/40 text-[10.5px] sm:text-[11px] font-bold text-champagne-200 tracking-tight whitespace-nowrap shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-lovepink-500 shrink-0"></span>
+            연말·2027 신년 연애운 특별기획
+          </span>
+        </header>
+
+        <!-- 서브 카피 -->
+        <p class="text-[13px] font-semibold text-champagne-300 tracking-tight whitespace-nowrap mb-2">
+          올해 끝내지 못한 그 사람 생각, 새해엔 달라질까?
+        </p>
+
+        <!-- 메인 헤드라인 -->
+        <h1 class="text-[24px] sm:text-[26px] font-extrabold text-white leading-[1.32] tracking-[-0.025em] mb-4">
+          2027년 내 연애·재회 흐름<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-champagne-100 via-champagne-300 to-champagne-400 whitespace-nowrap">
+            1:1 전화타로 무료로 보기
+          </span>
+        </h1>
+
+        <!-- 연말·2027 신년 연애 타로 일러스트 & VIP 쿠폰 -->
+        <div class="relative mt-1 mb-5">
+          <div class="relative z-20 flex justify-center -mb-4 pointer-events-none">
+            <svg class="w-[196px] h-auto animate-card-float drop-shadow-xl" viewBox="0 0 220 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="2027 신년 연애 타로 일러스트">
+              <!-- 부드러운 오라 -->
+              <circle cx="110" cy="64" r="52" fill="url(#lovenoughAura)" />
+
+              <!-- 반짝임 및 하트 장식 -->
+              <path d="M36 32C36 29.8 37.8 28 40 28C41.3 28 42.4 28.6 43 29.5C43.6 28.6 44.7 28 46 28C48.2 28 50 29.8 50 32C50 35.2 43 39.5 43 39.5C43 39.5 36 35.2 36 32Z" fill="#FF7EA5"/>
+              <path d="M174 28C174 26.3 175.4 25 177 25C178 25 178.9 25.5 179.4 26.2C179.9 25.5 180.8 25 181.8 25C183.4 25 184.8 26.3 184.8 28C184.8 30.5 179.4 33.8 179.4 33.8C179.4 33.8 174 30.5 174 28Z" fill="#FAD9C3"/>
+              <path d="M55 16L56.5 20L60.5 21.5L56.5 23L55 27L53.5 23L49.5 21.5L53.5 20L55 16Z" fill="#FAD9C3"/>
+              <path d="M164 46L165.3 49.2L168.5 50.5L165.3 51.8L164 55L162.7 51.8L159.5 50.5L162.7 49.2L164 46Z" fill="#FFA8C3"/>
+
+              <!-- 좌측 타로 카드 (속마음) -->
+              <g transform="translate(52, 34) rotate(-14)">
+                <rect x="0" y="0" width="48" height="72" rx="8" fill="#3D1123" stroke="#FAD9C3" stroke-width="1.8"/>
+                <rect x="4" y="4" width="40" height="64" rx="5" stroke="#F5C09E" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+                <path d="M27 25C25.8 24.6 24.6 24.5 23.3 24.5C17.8 24.5 13.3 29 13.3 34.5C13.3 40 17.8 44.5 23.3 44.5C27.7 44.5 31.4 41.6 32.8 37.6C31.4 38.2 29.9 38.6 28.3 38.6C23.2 38.6 19 34.4 19 29.3C19 27.4 19.6 25.7 20.6 24.3C22.5 24.1 24.8 24.3 27 25Z" fill="#FAD9C3"/>
+                <circle cx="30" cy="27" r="2" fill="#FF7EA5"/>
+              </g>
+
+              <!-- 우측 타로 카드 (재회·인연) -->
+              <g transform="translate(122, 23) rotate(14)">
+                <rect x="0" y="0" width="48" height="72" rx="8" fill="#3D1123" stroke="#FAD9C3" stroke-width="1.8"/>
+                <rect x="4" y="4" width="40" height="64" rx="5" stroke="#F5C09E" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+                <circle cx="20" cy="35" r="7.5" stroke="#FAD9C3" stroke-width="2"/>
+                <circle cx="28" cy="35" r="7.5" stroke="#FF7EA5" stroke-width="2"/>
+              </g>
+
+              <!-- 중앙 메인 타로 카드 (2027 THE LOVERS) -->
+              <g transform="translate(81, 16)">
+                <rect x="0" y="0" width="58" height="88" rx="10" fill="url(#centerCardGrad)" stroke="#FFFDF8" stroke-width="2.2"/>
+                <rect x="5" y="5" width="48" height="78" rx="6.5" stroke="#541831" stroke-width="1.2" stroke-opacity="0.35"/>
+
+                <rect x="14" y="10" width="30" height="12" rx="6" fill="#541831"/>
+                <text x="29" y="18.5" text-anchor="middle" font-size="8" font-weight="800" fill="#FAD9C3" letter-spacing="0.5">2027</text>
+
+                <path d="M29 59C28.4 59 27.8 58.8 27.4 58.4C18.5 50.4 13.5 45.5 13.5 38.8C13.5 33.7 17.5 29.8 22.4 29.8C25.3 29.8 27.9 31.1 29 33.1C30.1 31.1 32.7 29.8 35.6 29.8C40.5 29.8 44.5 33.7 44.5 38.8C44.5 45.5 39.5 50.4 30.6 58.4C30.2 58.8 29.6 59 29 59Z" fill="url(#heartRuby)"/>
+                <path d="M18.5 36.5C18.5 34.6 20 33.2 21.8 33.2" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round"/>
+
+                <text x="29" y="74" text-anchor="middle" font-size="8.2" font-weight="900" fill="#3D1123" letter-spacing="0.8">THE LOVERS</text>
+              </g>
+
+              <!-- 좌측 코인 장식 -->
+              <g transform="translate(36, 76)">
+                <circle cx="16" cy="16" r="15" fill="url(#lovenoughCoin)" stroke="#A65B33" stroke-width="1.6"/>
+                <circle cx="16" cy="16" r="10.8" stroke="#FFFDF8" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+                <text x="16" y="20.2" text-anchor="middle" font-size="12" font-weight="900" fill="#7D3B1E">C</text>
+              </g>
+
+              <!-- 우측 실링 러브레터 장식 -->
+              <g transform="translate(152, 78) rotate(8)">
+                <rect x="0" y="0" width="32" height="22" rx="4" fill="#FFFDF8" stroke="#A65B33" stroke-width="1.5"/>
+                <path d="M2 2L16 12L30 2" stroke="#D8275D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="16" cy="12" r="4" fill="#F43F75"/>
+              </g>
+
+              <defs>
+                <radialGradient id="lovenoughAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 64) rotate(90) scale(52)">
+                  <stop stop-color="#F5C09E" stop-opacity="0.38"/>
+                  <stop offset="1" stop-color="#3D1123" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="centerCardGrad" x1="81" y1="16" x2="139" y2="104" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFFDF8"/>
+                  <stop offset="0.55" stop-color="#FDF0E6"/>
+                  <stop offset="1" stop-color="#FAD9C3"/>
+                </linearGradient>
+                <linearGradient id="heartRuby" x1="14" y1="30" x2="44" y2="59" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF5C8D"/>
+                  <stop offset="0.55" stop-color="#E11D5B"/>
+                  <stop offset="1" stop-color="#9F0F3D"/>
+                </linearGradient>
+                <linearGradient id="lovenoughCoin" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF8F0"/>
+                  <stop offset="0.5" stop-color="#F5C09E"/>
+                  <stop offset="1" stop-color="#C97D57"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- 로즈 샴페인 메탈릭 VIP 쿠폰 카드 -->
+          <div class="vip-coupon rounded-2xl shadow-vip p-1.5 pt-4">
+            <div class="coupon-notch-l" aria-hidden="true"></div>
+            <div class="coupon-notch-r" aria-hidden="true"></div>
+
+            <div class="rounded-xl border border-dashed border-champagne-600/45 bg-white/80 px-4 py-4 flex flex-col items-center">
+              <p class="text-[13px] font-bold text-velvet-800 tracking-tight whitespace-nowrap mb-1.5">
+                연애·재회·속마음 타로·사주 무료상담 쿠폰
+              </p>
+
+              <div class="text-[36px] font-black tracking-[-0.03em] text-velvet-950 leading-none whitespace-nowrap my-1">
+                10,000코인
+              </div>
+
+              <span class="mt-2.5 inline-flex items-center px-3 py-1 rounded-full bg-lovepink-500 text-white text-[12px] font-bold tracking-tight whitespace-nowrap shadow-sm">
+                신규 회원가입 시 즉시지급!
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 히어로 메인 CTA 버튼 (ADPOP 트래킹 링크 적용) -->
+        <a
+          href="https://lovenough.com/s/ADPOP"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full h-[54px] px-4 rounded-2xl bg-gradient-to-r from-champagne-200 via-champagne-300 to-champagne-400 text-velvet-950 font-extrabold text-[16px] tracking-tight shadow-cta-pink hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <span>최대 7분 연애전화상담 무료로 받기</span>
+          <svg class="w-4 h-4 text-velvet-950 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ==================== 2. URGENCY COUNTDOWN BAR ==================== -->
+    <section class="bg-[#210813] border-b border-champagne-400/20 px-4 py-3 flex items-center justify-between gap-2.5">
+      <div class="min-w-0">
+        <p class="text-[11.5px] font-semibold text-white/90 tracking-tight whitespace-nowrap leading-snug">
+          🔔 연말·신년 신규 회원 지원 혜택 마감 임박
+        </p>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-lovepink-500 animate-live-dot shrink-0"></span>
+          <span class="text-[11px] text-white/70 whitespace-nowrap">마감까지</span>
+          <span class="font-mono text-[12.5px] font-extrabold text-champagne-200 tabular-nums whitespace-nowrap js-countdown">14:19:52</span>
+        </div>
+      </div>
+
+      <a
+        href="https://lovenough.com/s/ADPOP"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 px-3 py-2 rounded-xl bg-champagne-300 hover:bg-champagne-200 active:scale-95 transition text-velvet-950 text-[12px] font-extrabold whitespace-nowrap shadow-sm"
+      >
+        지금 가입하기 &gt;
+      </a>
+    </section>
+
+    <!-- ==================== 3. YEAR-END & 2027 NEW YEAR LOVE WORRY SELECTION ==================== -->
+    <section class="py-8 px-5 bg-fintech-bg">
+      <div class="mb-5">
+        <span class="inline-block text-[12px] font-bold text-lovepink-600 tracking-tight whitespace-nowrap mb-1.5">
+          연말 정산 &amp; 2027 정미년 연애운 풀이
+        </span>
+        <h2 class="text-[20px] font-extrabold text-ink-900 leading-[1.36] tracking-[-0.025em]">
+          올해가 가기 전에 꼭 답을 찾고 싶은<br />
+          연애 고민은 무엇인가요?
+        </h2>
+      </div>
+
+      <!-- 인터랙티브 2x2 고민 선택 카드 -->
+      <div class="grid grid-cols-2 gap-3 mb-4" id="worryGrid">
+        <!-- 카드 1: 재회·연락운 -->
+        <button
+          type="button"
+          onclick="selectWorry('reunion', this)"
+          class="worry-card worry-card-active h-full flex flex-col justify-between text-left bg-white rounded-2xl p-3.5 border border-fintech-border shadow-card transition-all duration-200 focus:outline-none"
+        >
+          <div class="flex items-center justify-between w-full mb-2.5">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-lovepink-50 text-lovepink-600 text-[12px] font-bold whitespace-nowrap">
+              <span>💔</span>
+              <span>재회·연락운</span>
+            </span>
+            <span class="worry-check w-4 h-4 rounded-full bg-velvet-900 text-champagne-300 flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+          </div>
+          <p class="text-[12px] sm:text-[12.5px] leading-[1.52] text-ink-700 font-semibold">
+            "연말엔 연락이 올까?<br />새해엔 다시 만날 수 있을까?"
+          </p>
+        </button>
+
+        <!-- 카드 2: 속마음 -->
+        <button
+          type="button"
+          onclick="selectWorry('mind', this)"
+          class="worry-card h-full flex flex-col justify-between text-left bg-white rounded-2xl p-3.5 border border-fintech-border shadow-card transition-all duration-200 focus:outline-none"
+        >
+          <div class="flex items-center justify-between w-full mb-2.5">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-champagne-100 text-champagne-600 text-[12px] font-bold whitespace-nowrap">
+              <span>🔮</span>
+              <span>속마음</span>
+            </span>
+            <span class="worry-check w-4 h-4 rounded-full bg-fintech-border text-transparent flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+          </div>
+          <p class="text-[12px] sm:text-[12.5px] leading-[1.52] text-ink-700 font-semibold">
+            "요즘 달라진 그 사람,<br />나와 같은 마음일까?"
+          </p>
+        </button>
+
+        <!-- 카드 3: 썸·짝사랑 -->
+        <button
+          type="button"
+          onclick="selectWorry('crush', this)"
+          class="worry-card h-full flex flex-col justify-between text-left bg-white rounded-2xl p-3.5 border border-fintech-border shadow-card transition-all duration-200 focus:outline-none"
+        >
+          <div class="flex items-center justify-between w-full mb-2.5">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-fintech-subtle text-ink-700 text-[12px] font-bold whitespace-nowrap">
+              <span>💌</span>
+              <span>썸·짝사랑</span>
+            </span>
+            <span class="worry-check w-4 h-4 rounded-full bg-fintech-border text-transparent flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+          </div>
+          <p class="text-[12px] sm:text-[12.5px] leading-[1.52] text-ink-700 font-semibold">
+            "연말 분위기 타고 고백해도<br />연인으로 이어질까?"
+          </p>
+        </button>
+
+        <!-- 카드 4: 2027 연애운 -->
+        <button
+          type="button"
+          onclick="selectWorry('destiny', this)"
+          class="worry-card h-full flex flex-col justify-between text-left bg-white rounded-2xl p-3.5 border border-fintech-border shadow-card transition-all duration-200 focus:outline-none"
+        >
+          <div class="flex items-center justify-between w-full mb-2.5">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-lovepink-50 text-lovepink-500 text-[12px] font-bold whitespace-nowrap">
+              <span>✨</span>
+              <span>2027 연애운</span>
+            </span>
+            <span class="worry-check w-4 h-4 rounded-full bg-fintech-border text-transparent flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+          </div>
+          <p class="text-[12px] sm:text-[12.5px] leading-[1.52] text-ink-700 font-semibold">
+            "2027년 정미년엔<br />내 진짜 인연이 찾아올까?"
+          </p>
+        </button>
+      </div>
+
+      <!-- 선택 연동 하이라이트 배너 -->
+      <div class="rounded-2xl bg-white border border-champagne-300/80 p-4 text-center shadow-card">
+        <span id="worryBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-velvet-900 text-champagne-200 text-[11px] font-bold whitespace-nowrap mb-2">
+          💔 연말·신년 재회 가능성 집중 리딩
+        </span>
+        <p class="text-[14px] font-bold text-ink-900 leading-[1.55]">
+          지금 상대방의 진짜 마음과 <span class="text-lovepink-600">'다가갈 타이밍'</span>을<br />
+          무료로 7분 만에 확인하세요.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 러비너프 소개 SECTION ==================== -->
+    <section class="py-8 px-5 bg-white border-y border-fintech-border">
+      <div class="rounded-2xl bg-fintech-bg border border-fintech-border p-5">
+        <span class="inline-block px-2.5 py-1 rounded-md bg-velvet-900 text-champagne-200 text-[11.5px] font-bold whitespace-nowrap mb-3">
+          러비너프 소개
+        </span>
+
+        <h2 class="text-[18.5px] font-extrabold text-ink-900 leading-[1.42] tracking-[-0.025em] mb-3">
+          러비너프는 연애·재회·속마음에 특화된<br />
+          1:1 전화 타로·사주 상담 플랫폼입니다.
+        </h2>
+
+        <div class="space-y-2 text-[13.5px] leading-[1.62] text-ink-600">
+          <p>검증된 연애 전문 상담사와의 1:1 대화를 통해 복잡하게 얽힌 관계의 실마리를 찾을 수 있습니다.</p>
+          <p>가까운 친구에게도 말 못 했던 연애 고민, 새해가 오기 전 러비너프에서 가볍게 털어놓으세요!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 통합 이용방법 — 러비너프 전화상담, 이렇게 간편해요 ==================== -->
+    <section class="py-8 px-5 bg-fintech-bg">
+      <div class="mb-5">
+        <span class="inline-block px-2.5 py-1 rounded-md bg-lovepink-50 border border-lovepink-100 text-lovepink-600 text-[11.5px] font-bold whitespace-nowrap mb-2">
+          이용방법 · 전화상담 가이드
+        </span>
+        <h2 class="text-[20px] font-extrabold text-ink-900 tracking-[-0.025em] whitespace-nowrap mb-1">
+          러비너프 전화상담, 이렇게 간편해요
+        </h2>
+        <p class="text-[13px] text-ink-500 font-medium">
+          복잡한 절차 없이 원하는 상담사를 선택해 바로 연결됩니다.
+        </p>
+      </div>
+
+      <!-- 4단계 이용방법 가이드 카드 -->
+      <div class="grid grid-cols-2 gap-2.5 mb-3">
+        <div class="bg-white rounded-2xl p-3.5 border border-fintech-border shadow-card">
+          <span class="inline-block px-2 py-0.5 rounded bg-velvet-900 text-champagne-200 text-[10.5px] font-extrabold mb-2">STEP 01</span>
+          <h3 class="text-[13.5px] font-extrabold text-ink-900 mb-1">간편 회원가입</h3>
+          <p class="text-[12px] text-ink-600 leading-[1.45]">가입 즉시 무료 10,000코인이 자동 지급됩니다.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-fintech-border shadow-card">
+          <span class="inline-block px-2 py-0.5 rounded bg-velvet-900 text-champagne-200 text-[10.5px] font-extrabold mb-2">STEP 02</span>
+          <h3 class="text-[13.5px] font-extrabold text-ink-900 mb-1">상담사 선택</h3>
+          <p class="text-[12px] text-ink-600 leading-[1.45]">재회·속마음·궁합 등 전문 분야와 후기를 확인하세요.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-fintech-border shadow-card">
+          <span class="inline-block px-2 py-0.5 rounded bg-velvet-900 text-champagne-200 text-[10.5px] font-extrabold mb-2">STEP 03</span>
+          <h3 class="text-[13.5px] font-extrabold text-ink-900 mb-1">안심 번호 연결</h3>
+          <p class="text-[12px] text-ink-600 leading-[1.45]">개인번호 노출 없이 전용 안심번호로 바로 통화합니다.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-fintech-border shadow-card">
+          <span class="inline-block px-2 py-0.5 rounded bg-lovepink-500 text-white text-[10.5px] font-extrabold mb-2">STEP 04</span>
+          <h3 class="text-[13.5px] font-extrabold text-ink-900 mb-1">1:1 맞춤 상담</h3>
+          <p class="text-[12px] text-ink-600 leading-[1.45]">지급받은 무료 코인으로 부담 없이 상담받으세요.</p>
+        </div>
+      </div>
+
+      <!-- 요금 안내 바 -->
+      <div class="rounded-xl bg-fintech-subtle border border-fintech-border px-4 py-3 flex items-start gap-2.5">
+        <span class="text-[12px] font-extrabold text-ink-900 whitespace-nowrap shrink-0 mt-0.5">이용 요금 안내</span>
+        <span class="text-fintech-border font-bold shrink-0">|</span>
+        <p class="text-[12px] leading-[1.5] text-ink-600">
+          상담사가 설정한 가격에 따라 30초당 700원 ~ 2,900원 적용됩니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 6 & 7. 익명보장 & 환불 정책 SECTION ==================== -->
+    <section class="py-8 px-5 bg-white border-y border-fintech-border space-y-4">
+      <!-- 익명보장 카드 -->
+      <div class="rounded-2xl bg-gradient-to-br from-velvet-950 via-velvet-900 to-velvet-800 p-5 text-white border border-champagne-400/30 shadow-card">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 border border-champagne-300/30 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-champagne-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-champagne-300 text-velvet-950 text-[11.5px] font-extrabold whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-lovepink-600"></span>
+            익명보장 100%
+          </span>
+        </div>
+
+        <h3 class="text-[17px] font-extrabold text-white tracking-tight mb-2 whitespace-nowrap">
+          비밀 연애 고민, 내 정보는 안전할까요?
+        </h3>
+        <p class="text-[13px] leading-[1.6] text-white/80">
+          러비너프에서는 상담사에게 내 번호가 보이지 않고 전용 안심번호만 표시됩니다. 상담 내용은 기록되지 않으며, 완벽한 익명이 보장됩니다. 안심하고 이야기하세요!
+        </p>
+      </div>
+
+      <!-- 환불 정책 카드 -->
+      <div class="rounded-2xl bg-white border border-fintech-border shadow-card overflow-hidden">
+        <div class="px-4 py-3.5 bg-fintech-bg border-b border-fintech-border flex items-center justify-between">
+          <h3 class="text-[16px] font-extrabold text-ink-900 whitespace-nowrap">환불 정책</h3>
+          <span class="text-[11.5px] font-semibold text-ink-500 whitespace-nowrap">투명한 결제 보호</span>
+        </div>
+
+        <div class="divide-y divide-fintech-border">
+          <div class="px-4 py-3.5 flex items-start gap-3">
+            <span class="w-[74px] text-center py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11.5px] font-bold whitespace-nowrap shrink-0 mt-0.5">
+              7일 이내
+            </span>
+            <p class="text-[13px] leading-[1.52] text-ink-700">
+              코인을 사용하지 않은 경우 100% 전액 환불이 가능합니다.
+            </p>
+          </div>
+
+          <div class="px-4 py-3.5 flex items-start gap-3">
+            <span class="w-[74px] text-center py-1 rounded-md bg-champagne-100 text-champagne-600 border border-champagne-300/70 text-[11.5px] font-bold whitespace-nowrap shrink-0 mt-0.5">
+              7일 이후
+            </span>
+            <p class="text-[13px] leading-[1.52] text-ink-700">
+              결제금액의 10% 환불 수수료를 공제 후 환불 처리됩니다.
+            </p>
+          </div>
+
+          <div class="px-4 py-3.5 flex items-start gap-3">
+            <span class="w-[74px] text-center py-1 rounded-md bg-lovepink-50 text-lovepink-600 border border-lovepink-100 text-[11.5px] font-bold whitespace-nowrap shrink-0 mt-0.5">
+              환불 불가
+            </span>
+            <p class="text-[13px] leading-[1.52] text-ink-700">
+              이미 사용한 코인, 무료로 지급받은 코인(이벤트·추천인 등)은 환불되지 않습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. 러비너프만의 장점 SECTION ==================== -->
+    <section class="py-8 px-5 bg-fintech-bg">
+      <h2 class="text-[19px] font-extrabold text-ink-900 tracking-[-0.02em] whitespace-nowrap mb-4">
+        러비너프만의 장점
+      </h2>
+
+      <div class="space-y-3">
+        <!-- 장점 1 -->
+        <div class="bg-white rounded-2xl p-4 border border-fintech-border shadow-card flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-fintech-bg border border-fintech-border flex items-center justify-center text-[20px] shrink-0" aria-hidden="true">
+            🔒
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[14.5px] font-bold text-ink-900 whitespace-nowrap mb-1">
+              철저한 비밀 보장 상담
+            </h3>
+            <p class="text-[12.5px] text-ink-600 leading-[1.5]">
+              주변에 털어놓기 어려운 재회·비밀 연애 고민도 안심번호 시스템으로 부담 없이 이야기할 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 장점 2 -->
+        <div class="bg-white rounded-2xl p-4 border border-fintech-border shadow-card flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-fintech-bg border border-fintech-border flex items-center justify-center text-[20px] shrink-0" aria-hidden="true">
+            🌙
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[14.5px] font-bold text-ink-900 whitespace-nowrap mb-1">
+              늦은 밤에도 바로 연결되는 접근성
+            </h3>
+            <p class="text-[12.5px] text-ink-600 leading-[1.5]">
+              생각이 많아지는 연말 밤이나 새벽에도 기다림 없이 실시간 대기 중인 상담사와 즉시 연결됩니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 장점 3 -->
+        <div class="bg-white rounded-2xl p-4 border border-fintech-border shadow-card flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-fintech-bg border border-fintech-border flex items-center justify-center text-[20px] shrink-0" aria-hidden="true">
+            🃏
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[14.5px] font-bold text-ink-900 whitespace-nowrap mb-1">
+              연애·재회 특화 상담사 라인업
+            </h3>
+            <p class="text-[12.5px] text-ink-600 leading-[1.5]">
+              재회, 짝사랑, 속마음, 신년 연애운 등 상담 경험이 풍부한 검증된 전문가가 현실적인 방향을 제시합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. FINAL EMPATHY CTA SECTION ==================== -->
+    <section class="px-5 pt-1 pb-9 bg-fintech-bg">
+      <div class="closing-velvet rounded-3xl px-5 py-7 text-center relative overflow-hidden border border-champagne-400/35 shadow-xl">
+        <div class="w-36 h-36 rounded-full bg-lovepink-500/20 blur-3xl absolute -top-10 -right-10 pointer-events-none" aria-hidden="true"></div>
+        <div class="w-32 h-32 rounded-full bg-champagne-400/15 blur-2xl absolute -bottom-10 -left-10 pointer-events-none" aria-hidden="true"></div>
+
+        <h2 class="relative z-10 text-[18.5px] font-extrabold text-white leading-[1.45] tracking-[-0.025em] mb-3">
+          올해의 미련을 안고 새해를 맞지 마세요.<br />
+          <span class="text-champagne-300">러비너프는 당신의 진심을 존중합니다.</span>
+        </h2>
+
+        <p class="relative z-10 text-[13px] leading-[1.65] text-white/80 mb-6">
+          러비너프 연애 전문가와 편하게 이야기해보세요.<br />
+          어떤 사랑의 형태도 편견 없이 듣고,<br />
+          2027년 당신에게 가장 필요한 답을 함께 찾아드립니다.
+        </p>
+
+        <a
+          href="https://lovenough.com/s/ADPOP"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative z-10 w-full h-[52px] px-4 rounded-2xl bg-gradient-to-r from-champagne-200 via-champagne-300 to-champagne-400 text-velvet-950 font-extrabold text-[15.5px] tracking-tight shadow-cta-pink hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <span>최대 7분 연애전화상담 무료로 받기</span>
+          <svg class="w-4 h-4 text-velvet-950 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 9-2. EVENT NOTICE SECTION ==================== -->
+    <section class="px-5 py-6 bg-fintech-subtle border-t border-fintech-border">
+      <h3 class="text-[12.5px] font-bold text-ink-700 mb-2.5 flex items-center gap-1.5">
+        <span class="w-1 h-3.5 rounded-full bg-ink-500 inline-block shrink-0"></span>
+        <span>이벤트 참여 및 무료 코인 유의사항</span>
+      </h3>
+      <ul class="space-y-1.5 text-[11.5px] leading-[1.6] text-ink-500">
+        <li class="flex items-start gap-1.5">
+          <span class="shrink-0">•</span>
+          <span>본 이벤트 페이지를 통해 신규 회원가입을 완료한 회원에 한해 1인 1회 10,000코인이 즉시 지급됩니다. (기존 가입 이력이 있거나 탈퇴 후 재가입한 경우 지급 제외)</span>
+        </li>
+        <li class="flex items-start gap-1.5">
+          <span class="shrink-0">•</span>
+          <span>지급된 무료 코인의 유효기간은 <strong class="font-semibold text-ink-700">지급일로부터 7일</strong>이며, 기간 내 사용하지 않은 코인은 만료 시 자동 소멸됩니다.</span>
+        </li>
+        <li class="flex items-start gap-1.5">
+          <span class="shrink-0">•</span>
+          <span>이벤트로 지급된 무료 코인은 유효기간 연장, 현금 환불 및 타인 양도가 불가합니다.</span>
+        </li>
+        <li class="flex items-start gap-1.5">
+          <span class="shrink-0">•</span>
+          <span>비정상적인 경로(매크로, 다계정 생성, 타인 명의 도용 등)로 참여한 사실이 확인될 경우, 사전 통보 없이 지급된 코인이 회수되거나 서비스 이용이 제한될 수 있습니다.</span>
+        </li>
+        <li class="flex items-start gap-1.5">
+          <span class="shrink-0">•</span>
+          <span>본 이벤트는 당사 사정에 의해 별도 공지 없이 조기 종료되거나 내용이 변경될 수 있습니다.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== 10. CLEAN FOOTER ==================== -->
+    <footer class="bg-ink-900 text-ink-400 px-5 pt-7 pb-28 text-[11px] leading-[1.75]">
+      <div class="flex items-center gap-2 mb-3">
+        <div class="inline-flex items-center gap-1.5 shrink-0">
+          <div class="w-5 h-5 rounded-md bg-gradient-to-br from-lovepink-500 to-velvet-900 border border-champagne-300/50 flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 20.3C11.7 20.3 11.4 20.2 11.2 20C6.3 15.6 3.5 12.9 3.5 9.2C3.5 6.4 5.7 4.2 8.4 4.2C10 4.2 11.4 4.9 12 6C12.6 4.9 14 4.2 15.6 4.2C18.3 4.2 20.5 6.4 20.5 9.2C20.5 12.9 17.7 15.6 12.8 20C12.6 20.2 12.3 20.3 12 20.3Z" fill="#FAD9C3"/>
+            </svg>
+          </div>
+          <span class="text-[15px] font-extrabold text-white whitespace-nowrap">러비너프</span>
+        </div>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-champagne-300 font-semibold whitespace-nowrap">연말·2027 신년</span>
+      </div>
+
+      <div class="space-y-0.5">
+        <p>주식회사 업사이클솔루션 | 대표 : 김도한</p>
+        <p>사업자등록번호 : 415-86-01563 | 통신판매업신고 : 제2023-서울금천-2866호</p>
+        <p>서울 금천구 가산디지털2로 169-16, 하우스디 가산퍼스타 A동 907호</p>
+        <p>대표전화 : 1533-9748 | 이메일 : help@lovenough.com</p>
+        <p>고객센터 운영시간 : 평일 09:00 ~ 18:00 (점심시간 12:30 ~ 13:30)</p>
+      </div>
+
+      <div class="mt-4 pt-3.5 border-t border-white/10 flex items-center gap-3 text-[11.5px] text-white/80">
+        <a href="https://lovenough.com/member/rules" target="_blank" rel="noopener noreferrer" class="hover:text-champagne-300 transition whitespace-nowrap">이용약관</a>
+        <span class="text-white/20">|</span>
+        <a href="https://lovenough.com/member/policy" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-champagne-300 transition whitespace-nowrap">개인정보처리방침</a>
+      </div>
+    </footer>
+
+  </div><!-- /Mobile-First Centered Frame -->
+
+  <!-- ==================== 11. STICKY BOTTOM FLOATING BAR ==================== -->
+  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 px-3 pb-3 pt-1.5 pointer-events-none">
+    <div class="pointer-events-auto rounded-2xl bg-velvet-950/95 backdrop-blur-md text-white px-4 py-2.5 shadow-2xl border border-champagne-400/35 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-[11.5px] font-bold text-champagne-200 whitespace-nowrap leading-tight">
+          🔔 연말·신년 무료혜택 마감 임박
+        </p>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-lovepink-500 animate-live-dot shrink-0"></span>
+          <span class="font-mono text-[13px] font-extrabold text-white tabular-nums whitespace-nowrap js-countdown">14:19:52</span>
+        </div>
+      </div>
+
+      <a
+        href="https://lovenough.com/s/ADPOP"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-champagne-300 to-champagne-400 text-velvet-950 text-[13px] font-extrabold whitespace-nowrap shadow-cta-pink hover:brightness-105 active:scale-95 transition"
+      >
+        지금 가입하기 &gt;
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * 1. 자정 기준 실시간 카운트다운 타이머 (HH:MM:SS)
+     */
+    function updateCountdowns() {
+      try {
+        const now = new Date();
+        const midnight = new Date(now);
+        midnight.setHours(24, 0, 0, 0);
+
+        const diffSec = Math.max(0, Math.floor((midnight.getTime() - now.getTime()) / 1000));
+        const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+        const s = String(diffSec % 60).padStart(2, '0');
+        const formatted = `${h}:${m}:${s}`;
+
+        document.querySelectorAll('.js-countdown').forEach((el) => {
+          el.textContent = formatted;
+        });
+      } catch (err) {
+        console.error('Countdown error:', err);
+      }
+    }
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
+
+    /**
+     * 2. 연말·2027 신년 고민 카드 인터랙티브 선택 로직
+     */
+    const worryBadges = {
+      reunion: '💔 연말·신년 재회 가능성 집중 리딩',
+      mind: '🔮 상대방 현재 속마음·감정선 리딩',
+      crush: '💌 연말 썸·짝사랑 진전 타이밍 리딩',
+      destiny: '✨ 2027 정미년 연애운·인연 흐름 리딩'
+    };
+
+    function selectWorry(key, clickedCard) {
+      try {
+        document.querySelectorAll('.worry-card').forEach((card) => {
+          card.classList.remove('worry-card-active');
+          const check = card.querySelector('.worry-check');
+          if (check) {
+            check.classList.remove('bg-velvet-900', 'text-champagne-300');
+            check.classList.add('bg-fintech-border', 'text-transparent');
+          }
+        });
+
+        if (clickedCard) {
+          clickedCard.classList.add('worry-card-active');
+          const activeCheck = clickedCard.querySelector('.worry-check');
+          if (activeCheck) {
+            activeCheck.classList.remove('bg-fintech-border', 'text-transparent');
+            activeCheck.classList.add('bg-velvet-900', 'text-champagne-300');
+          }
+        }
+
+        const badgeEl = document.getElementById('worryBadge');
+        if (badgeEl && worryBadges[key]) {
+          badgeEl.textContent = worryBadges[key];
+        }
+      } catch (err) {
+        console.error('Worry selection error:', err);
+      }
+    }
+  </script>
+</body>
+</html>
