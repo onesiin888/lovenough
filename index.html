@@ -64,24 +64,9 @@
   </script>
 
   <style>
-    /* 기본 스크롤 및 한글 어절 단위 줄바꿈 보호 */
-    html {
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      background-color: #F5EBF0;
-      color: #2D1420;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* 딸기우유 파스텔 히어로 그라데이션 */
+    /* 딸기우유 파스텔 히어로 그라데이션 (쿠폰 카드 대비 강화) */
     .hero-milk {
-      background: linear-gradient(180deg, #FFD9E8 0%, #FFEBF3 52%, #FFF7FA 100%);
+      background: linear-gradient(180deg, #FFD2E4 0%, #FFE3EE 55%, #FFECF4 100%);
       position: relative;
     }
     .hero-milk::before {
@@ -90,20 +75,20 @@
       inset: 0;
       background-image:
         radial-gradient(circle at 86% 14%, rgba(255, 255, 255, 0.85) 0%, transparent 40%),
-        radial-gradient(circle at 14% 32%, rgba(255, 158, 196, 0.35) 0%, transparent 46%),
-        radial-gradient(circle at 50% 78%, rgba(255, 255, 255, 0.7) 0%, transparent 50%);
+        radial-gradient(circle at 14% 32%, rgba(255, 158, 196, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 50% 78%, rgba(255, 255, 255, 0.65) 0%, transparent 50%);
       pointer-events: none;
     }
 
-    /* 하단 공감 CTA 섹션 딸기크림 그라데이션 */
-    .closing-milk {
-      background: linear-gradient(145deg, #FFE0EC 0%, #FFC9DF 55%, #FFDCEB 100%);
+    /* 하단 공감 CTA 섹션 베리 로즈 포인트 그라데이션 (시각적 강약 리듬감) */
+    .closing-berry {
+      background: linear-gradient(145deg, #FF5C8F 0%, #E82D69 55%, #C91D56 100%);
     }
 
     /* 딸기크림 펄 VIP 쿠폰 카드 */
     .vip-coupon {
       position: relative;
-      background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F9 52%, #FFE5F0 100%);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF8FB 52%, #FFECF4 100%);
       overflow: hidden;
     }
     @keyframes pearlShimmer {
@@ -115,12 +100,12 @@
       position: absolute;
       inset: 0;
       width: 36%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
       animation: pearlShimmer 4.2s infinite ease-in-out;
       pointer-events: none;
     }
 
-    /* 쿠폰 양옆 티켓 노치 디테일 (히어로 배경색과 자연스럽게 매칭) */
+    /* 쿠폰 양옆 티켓 노치 디테일 (히어로 배경색과 매칭) */
     .coupon-notch-l,
     .coupon-notch-r {
       position: absolute;
@@ -128,17 +113,32 @@
       width: 18px;
       height: 18px;
       border-radius: 9999px;
-      background-color: #FFF3F8;
+      background-color: #FFE9F2;
       transform: translateY(-50%);
       z-index: 10;
     }
     .coupon-notch-l {
       left: -9px;
-      box-shadow: inset -1.5px 0 0 rgba(255, 158, 196, 0.75);
+      box-shadow: inset -1.5px 0 0 rgba(244, 67, 122, 0.4);
     }
     .coupon-notch-r {
       right: -9px;
-      box-shadow: inset 1.5px 0 0 rgba(255, 158, 196, 0.75);
+      box-shadow: inset 1.5px 0 0 rgba(244, 67, 122, 0.4);
+    }
+
+    /* 메인 CTA 버튼 은은한 빛 반사(Shimmer) 인터랙션 */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      animation: pearlShimmer 3.4s infinite ease-in-out;
+      pointer-events: none;
     }
 
     /* 타로 일러스트 부유 애니메이션 */
@@ -178,6 +178,38 @@
       background-color: #FFF5F9 !important;
       box-shadow: 0 6px 16px rgba(244, 67, 122, 0.14) !important;
     }
+
+    /* 고민 배지 전환 팝 애니메이션 */
+    @keyframes badgePop {
+      0% { opacity: 0.4; transform: scale(0.92); }
+      60% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-badge-pop {
+      animation: badgePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 스크롤 섹션 부드러운 페이드업 */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+    .reveal-section.reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 스크롤 연동 하단 플로팅 바 표시/숨김 상태 */
+    .floating-bar-hidden {
+      opacity: 0;
+      transform: translate(-50%, 100%);
+      pointer-events: none;
+    }
+    .floating-bar-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-milk-200 selection:text-berry-900">
@@ -202,9 +234,9 @@
               러비너프
             </span>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 border border-milk-300 text-[10.5px] sm:text-[11px] font-bold text-berry-600 tracking-tight whitespace-nowrap shrink-0 shadow-sm">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 border border-milk-300 text-[10.5px] font-bold text-berry-600 tracking-tight whitespace-nowrap shrink-0 shadow-sm">
             <span class="w-1.5 h-1.5 rounded-full bg-berry-500 shrink-0"></span>
-            연말·2027 신년 연애운 특별기획
+            연말·2027 신년 특별기획
           </span>
         </header>
 
@@ -331,10 +363,11 @@
 
         <!-- 히어로 메인 CTA 버튼 (ADPOP 링크) -->
         <a
+          id="heroCta"
           href="https://lovenough.com/s/ADPOP"
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full h-[54px] px-4 rounded-2xl bg-gradient-to-r from-[#FF6696] via-[#F4437A] to-[#E12B66] text-white font-extrabold text-[16px] tracking-tight shadow-cta-berry hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
+          class="btn-shimmer w-full h-[54px] px-4 rounded-2xl bg-gradient-to-r from-[#FF6696] via-[#F4437A] to-[#E12B66] text-white font-extrabold text-[16px] tracking-tight shadow-cta-berry hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
           <span>최대 7분 연애전화상담 무료로 받기</span>
           <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
@@ -373,7 +406,7 @@
     </section>
 
     <!-- ==================== 3. YEAR-END & 2027 NEW YEAR LOVE WORRY SELECTION ==================== -->
-    <section class="py-8 px-5 bg-fintech-bg">
+    <section class="reveal-section py-8 px-5 bg-fintech-bg">
       <div class="mb-5">
         <span class="inline-block text-[12px] font-bold text-berry-500 tracking-tight whitespace-nowrap mb-1.5">
           연말 정산 &amp; 2027 정미년 연애운 풀이
@@ -490,7 +523,7 @@
     </section>
 
     <!-- ==================== 4. 러비너프 소개 SECTION ==================== -->
-    <section class="py-8 px-5 bg-white border-y border-fintech-border">
+    <section class="reveal-section py-8 px-5 bg-white border-y border-fintech-border">
       <div class="rounded-2xl bg-fintech-bg border border-fintech-border p-5">
         <span class="inline-block px-2.5 py-1 rounded-lg bg-berry-500 text-white text-[11.5px] font-bold whitespace-nowrap mb-3">
           러비너프 소개
@@ -509,7 +542,7 @@
     </section>
 
     <!-- ==================== 5. 통합 이용방법 — 러비너프 전화상담, 이렇게 간편해요 ==================== -->
-    <section class="py-8 px-5 bg-fintech-bg">
+    <section class="reveal-section py-8 px-5 bg-fintech-bg">
       <div class="mb-5">
         <span class="inline-block px-2.5 py-1 rounded-lg bg-white border border-milk-300 text-berry-600 text-[11.5px] font-bold whitespace-nowrap mb-2">
           이용방법 · 전화상담 가이드
@@ -584,7 +617,7 @@
     </section>
 
     <!-- ==================== 6 & 7. 익명보장 & 환불 정책 SECTION ==================== -->
-    <section class="py-8 px-5 bg-white border-y border-fintech-border space-y-4">
+    <section class="reveal-section py-8 px-5 bg-white border-y border-fintech-border space-y-4">
       <!-- 익명보장 카드 (딸기우유 파스텔 스타일) -->
       <div class="rounded-2xl bg-gradient-to-br from-milk-100 via-milk-200/70 to-milk-100 p-5 border border-milk-300 shadow-card">
         <div class="flex items-center justify-between gap-2 mb-3">
@@ -649,7 +682,7 @@
     </section>
 
     <!-- ==================== 8. 러비너프만의 장점 SECTION ==================== -->
-    <section class="py-8 px-5 bg-fintech-bg">
+    <section class="reveal-section py-8 px-5 bg-fintech-bg">
       <h2 class="text-[19px] font-extrabold text-ink-900 tracking-[-0.02em] whitespace-nowrap mb-4">
         러비너프만의 장점
       </h2>
@@ -713,17 +746,17 @@
     </section>
 
     <!-- ==================== 9. FINAL EMPATHY CTA SECTION ==================== -->
-    <section class="px-5 pt-1 pb-9 bg-fintech-bg">
-      <div class="closing-milk rounded-3xl px-5 py-7 text-center relative overflow-hidden border border-milk-300 shadow-card">
-        <div class="w-36 h-36 rounded-full bg-white/60 blur-2xl absolute -top-10 -right-10 pointer-events-none" aria-hidden="true"></div>
-        <div class="w-32 h-32 rounded-full bg-berry-400/20 blur-2xl absolute -bottom-10 -left-10 pointer-events-none" aria-hidden="true"></div>
+    <section class="reveal-section px-5 pt-1 pb-9 bg-fintech-bg">
+      <div class="closing-berry rounded-3xl px-5 py-7 text-center relative overflow-hidden shadow-cta-berry">
+        <div class="w-40 h-40 rounded-full bg-white/15 blur-2xl absolute -top-12 -right-12 pointer-events-none" aria-hidden="true"></div>
+        <div class="w-32 h-32 rounded-full bg-milk-300/25 blur-2xl absolute -bottom-10 -left-10 pointer-events-none" aria-hidden="true"></div>
 
-        <h2 class="relative z-10 text-[18.5px] font-extrabold text-berry-900 leading-[1.45] tracking-[-0.025em] mb-3">
+        <h2 class="relative z-10 text-[18.5px] font-extrabold text-white leading-[1.45] tracking-[-0.025em] mb-3">
           올해의 미련을 안고 새해를 맞지 마세요.<br />
-          <span class="text-berry-600">러비너프는 당신의 진심을 존중합니다.</span>
+          <span class="text-milk-200">러비너프는 당신의 진심을 존중합니다.</span>
         </h2>
 
-        <p class="relative z-10 text-[13px] leading-[1.65] text-ink-700 mb-6">
+        <p class="relative z-10 text-[13px] leading-[1.65] text-white/90 mb-6">
           러비너프 연애 전문가와 편하게 이야기해보세요.<br />
           어떤 사랑의 형태도 편견 없이 듣고,<br />
           2027년 당신에게 가장 필요한 답을 함께 찾아드립니다.
@@ -733,10 +766,10 @@
           href="https://lovenough.com/s/ADPOP"
           target="_blank"
           rel="noopener noreferrer"
-          class="relative z-10 w-full h-[52px] px-4 rounded-2xl bg-gradient-to-r from-[#FF6696] via-[#F4437A] to-[#E12B66] text-white font-extrabold text-[15.5px] tracking-tight shadow-cta-berry hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
+          class="relative z-10 w-full h-[52px] px-4 rounded-2xl bg-white text-berry-600 font-extrabold text-[15.5px] tracking-tight shadow-md hover:bg-milk-50 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
           <span>최대 7분 연애전화상담 무료로 받기</span>
-          <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 text-berry-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
           </svg>
         </a>
@@ -804,8 +837,8 @@
 
   </div><!-- /Mobile-First Centered Frame -->
 
-  <!-- ==================== 11. STICKY BOTTOM FLOATING BAR ==================== -->
-  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 px-3 pb-3 pt-1.5 pointer-events-none">
+  <!-- ==================== 11. STICKY BOTTOM FLOATING BAR (스크롤 연동) ==================== -->
+  <div id="stickyFloatingBar" class="fixed bottom-0 left-1/2 w-full max-w-[430px] z-40 px-3 pb-3 pt-1.5 transition-all duration-300 ease-out floating-bar-hidden pointer-events-none">
     <div class="pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-md text-berry-900 px-4 py-2.5 shadow-float border border-milk-300 flex items-center justify-between gap-3">
       <div class="min-w-0">
         <p class="text-[11.5px] font-extrabold text-berry-700 whitespace-nowrap leading-tight flex items-center gap-1">
@@ -891,11 +924,73 @@
         const badgeEl = document.getElementById('worryBadge');
         if (badgeEl && worryBadges[key]) {
           badgeEl.textContent = worryBadges[key];
+          // 배지 전환 시 팝 애니메이션 재실행
+          badgeEl.classList.remove('animate-badge-pop');
+          void badgeEl.offsetWidth;
+          badgeEl.classList.add('animate-badge-pop');
         }
       } catch (err) {
         console.error('Worry selection error:', err);
       }
     }
+
+    /**
+     * 3. 스크롤 연동 하단 플로팅 바 노출 (히어로 버튼 통과 후 부드럽게 등장)
+     */
+    (function initFloatingBarObserver() {
+      try {
+        const heroCta = document.getElementById('heroCta');
+        const floatingBar = document.getElementById('stickyFloatingBar');
+        if (!heroCta || !floatingBar) return;
+
+        if ('IntersectionObserver' in window) {
+          const ctaObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting && entry.boundingClientRect.top < 0) {
+                floatingBar.classList.remove('floating-bar-hidden');
+                floatingBar.classList.add('floating-bar-visible');
+              } else {
+                floatingBar.classList.remove('floating-bar-visible');
+                floatingBar.classList.add('floating-bar-hidden');
+              }
+            });
+          }, { threshold: 0 });
+          ctaObserver.observe(heroCta);
+        } else {
+          floatingBar.classList.remove('floating-bar-hidden');
+          floatingBar.classList.add('floating-bar-visible');
+        }
+      } catch (err) {
+        console.error('Floating bar observer error:', err);
+      }
+    })();
+
+    /**
+     * 4. 섹션 스크롤 페이드업 인터랙션
+     */
+    (function initRevealObserver() {
+      try {
+        const sections = document.querySelectorAll('.reveal-section');
+        if (!sections.length) return;
+
+        if ('IntersectionObserver' in window) {
+          const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08 });
+
+          sections.forEach((sec) => revealObserver.observe(sec));
+        } else {
+          sections.forEach((sec) => sec.classList.add('reveal-visible'));
+        }
+      } catch (err) {
+        console.error('Reveal observer error:', err);
+      }
+    })();
   </script>
 </body>
 </html>
